@@ -21,7 +21,7 @@ function escape_html (string) {
 function conversion(){
     mdvalue = document.test.txt.value;
     mdvalue = mdvalue.replace(/(\*\*)(.*)(\*\*)/g,'<span style="color:#ff0000;">$2</span>');
-    view.innerHTML = marked(mdvalue);
+    view.innerHTML = DOMPurify.sanitize(marked.parse(mdvalue), { USE_PROFILES: { html: true } });
     view.scrollTop = view.scrollHeight;
 }
 
@@ -102,9 +102,6 @@ obj1.addEventListener("change",function(evt){
     reader.onload = function(ev){
         //テキストエリアに表示する
         document.test.txt.value = reader.result;
-        var mdvalue = document.test.txt.value;
-        var view = document.getElementById("view");
-        view.innerHTML = marked(mdvalue);
-        //document.test.txt.value = marked(mdvalue);
+        conversion();
     }
 },false);
