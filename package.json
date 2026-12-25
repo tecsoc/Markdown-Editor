@@ -1,0 +1,12 @@
+{
+  "name": "markdown-editor",
+  "private": true,
+  "dependencies": {
+    "dompurify": "3.5.2",
+    "marked": "18.4.4"
+  },
+  "scripts": {
+    "vendor": "mkdir -p vendor && cp node_modules/marked/lib/marked.umd.js node_modules/dompurify/dist/purify.min.js vendor/ && cp node_modules/marked/LICENSE vendor/marked.LICENSE && cp node_modules/dompurify/LICENSE vendor/dompurify.LICENSE && cp node_modules/dompurify/LICENSE-MPL vendor/dompurify.LICENSE-MPL",
+    "test": "npm run vendor && git diff --exit-code -- vendor"
+  }
+}
